@@ -59,7 +59,8 @@
 - Conteúdo será lançado no AVA (aula SOMENTE virtual)
   - Conteúdo extra a ser definido
 ### 05/11/2025 - [10a aula](https://github.com/Welquer/si-25-6a/tree/10a-aula)
-- Formulários e validações
+- ~~Formulários e validações~~
+- AJAX
 ### 12/11/2025 - [11a aula](https://github.com/Welquer/si-25-6a/tree/11a-aula)
 - Acessibilidade
 - SEO
