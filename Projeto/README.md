@@ -29,15 +29,13 @@
     - anime.js para animações
     - Verificar funcionalidades
 
-- Estrutura de pastas ideal:
+    - Estrutura de pastas ideal:
 
 moodmusic/
 ├─ server/
 │  ├─ index.js          # Todos (configuração do servidor Express)
-
 │  └─ .env              # Todos (chaves de API)
 │
-
 ├─ src/
 │  ├─ index.html        # Ana Luiza (estrutura da página)
 │  ├─ styles.css        # Ana Luiza (Flexbox + Grid + responsividade)
