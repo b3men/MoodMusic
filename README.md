@@ -31,3 +31,4 @@
   - coesão da implementação com as mensagens dos `commit`s;
   - organização do código e estrutura;
   - atende aos requisitos;
+
