@@ -7,6 +7,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const modalArtist = document.getElementById("modal-artist");
     const modalAudio = document.getElementById("modal-audio");
     const closeModal = document.getElementById("close-modal");
+    const imgModal = document.getElementById("img-modal");
+    const modalImg = document.getElementById("modal-img");
+    const closeImgModal = document.getElementById("close-img-modal");
 
     document.addEventListener("click", (e) => {
         if (e.target.classList.contains("play-btn")) {
@@ -44,6 +47,25 @@ document.addEventListener("DOMContentLoaded", () => {
             console.error("Erro ao interpretar JSON da busca:", text);
             return [];
         }
+    }
+
+    async function loadContent(mood) {
+            saveLastMood(mood);
+            const music = await getMusicByMood(mood);
+            renderMusicList(music);
+            const images = await getImages(mood);
+            renderImages(images);
+            animateCards();
+    }
+
+    function animateCards() {
+        anime({
+            targets: ".card",
+            opacity: [0, 1],
+            translateY: [20, 0],
+            duration: 800,
+            delay: anime.stagger(100)
+        });
     }
 
 
