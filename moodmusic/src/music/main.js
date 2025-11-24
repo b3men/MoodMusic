@@ -67,6 +67,4 @@ document.addEventListener("DOMContentLoaded", () => {
             delay: anime.stagger(100)
         });
     }
-
-
 })    
