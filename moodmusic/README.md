@@ -31,19 +31,16 @@
 
 - Estrutura de pastas ideal:
   - moodmusic/
-    - src/
-      - index.html        # Ana Luiza (estrutura da página)
-      - styles.css        # Ana Luiza (Flexbox + Grid + responsividade)
-      - app.js            # Kemilyn (integração dos módulos e interatividade)
-      - api/
-        - music.js       # Beatriz (fetch playlists Spotify)
-        - images.js      # Diana (fetch imagens Unsplash)
-      - ui/
-        - layout.js      # Ana Luiza (header, footer, estrutura visual)
-        - cards.js       # Beatriz (renderização dos cards de músicas)
-        - gallery.js     # Diana (renderização da galeria de imagens)
-      - utils/
-        - storage.js     # Kemilyn (localStorage para vibes favoritas)
-        -  state.js       # Kemilyn (estado global: humor atual, favoritos)
-    - package.json         # Todos (dependências e scripts)
-    - README.md            # Todos (documentação do projeto)  
+    - layout/
+      - index.html        # Layout e configuração
+      - styles.css        
+      - .gitignore         
+      - vite/             # Configuração do Vite
+      - node_modules/     # Dependências
+    - music/  
+      - main.js           # API de músicas
+      - music.js      
+    - images/ 
+      - image.js          # API de imagens/artes
+      - storage.js       
+    - README.md            
