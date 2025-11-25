@@ -1,4 +1,3 @@
-// 🔹 PEGAR IMAGENS POR HUMOR
 export async function getImages(mood) {
   const keywords = {
     happy: "nature",
@@ -17,7 +16,6 @@ export async function getImages(mood) {
   return images;
 }
 
-// 🔹 RENDER IMAGENS
 export function renderImages(list) {
   const container = document.querySelector("#img-container");
   container.innerHTML = list.map(img => `
@@ -27,7 +25,6 @@ export function renderImages(list) {
   `).join("");
 }
 
-// 🔹 MODAL DE IMAGENS
 const imgModal = document.getElementById("img-modal");
 const modalImg = document.getElementById("modal-img");
 const closeImgModal = document.getElementById("close-img-modal");
