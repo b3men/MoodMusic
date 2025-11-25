@@ -1,4 +1,6 @@
-import { getMusicByMood } from "./music.js";
+import { getMusicByMood, renderMusicList } from "./music.js";
+import { getImages, renderImages } from "./image.js";
+import { saveLastMood, getLastMood } from "./storage.js";
 
 document.addEventListener("DOMContentLoaded", () => {
     const modal = document.getElementById("music-modal");
@@ -67,4 +69,46 @@ document.addEventListener("DOMContentLoaded", () => {
             delay: anime.stagger(100)
         });
     }
+
+    document.addEventListener("click", (e) => {
+        if (e.target.closest("#img-container .card img")) {
+            modalImg.src = e.target.src;
+            imgModal.classList.remove("hidden");
+        }
+    });
+
+    closeImgModal.addEventListener("click", () => {
+        imgModal.classList.add("hidden");
+        modalImg.src = "";
+    });
+
+    imgModal.addEventListener("click", (e) => {
+        if (e.target === imgModal) {
+            imgModal.classList.add("hidden");
+            modalImg.src = "";
+        }
+    });
+
+    document.querySelectorAll("button[data-mood]").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const mood = btn.dataset.mood;
+            loadContent(mood);
+        });
+    });
+
+    const searchBtn = document.getElementById("search-btn");
+    const searchInput = document.getElementById("search-input");
+    async function processSearch() {
+        const text = searchInput.value.trim();
+        if (!text) return;
+        const results = await searchMusic(text);
+        renderMusicList(results);
+        animateCards();
+    }
+    searchBtn.addEventListener("click", processSearch);
+    searchInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") processSearch();
+    });
+    const lastMood = getLastMood();
+    if (lastMood) loadContent(lastMood);
 })    
