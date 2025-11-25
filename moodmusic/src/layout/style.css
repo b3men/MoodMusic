@@ -1,108 +1,195 @@
-/* Fonte e Reset padrão */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
+/* ==========================
+   🔹 ESTILO GLOBAL
+========================== */
 body {
-    background: #0C0C0C;
-    color: #ffffff;
-    font-family: "Poppins", sans-serif;
-    line-height: 1.5;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fafafa;
+    color: #222;
 }
 
-/* 🔶 HEADER */
-.header {
-    text-align: center;
-    padding: 2rem;
-    background: #1a1a1a;
-}
-
-.header h1 {
-    font-size: 2.5rem;
-}
-
-.header p {
-    opacity: 0.8;
-}
-
-/* 🔵 BOTÕES DE HUMOR */
-.vibes-container {
-    padding: 2rem;
+header,
+footer {
+    background: #222;
+    color: white;
+    padding: 20px;
     text-align: center;
 }
 
-.vibes-buttons {
-    margin-top: 1rem;
+/* ==========================
+   🔹 BARRA DE BUSCA
+========================== */
+#search-box {
     display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
     justify-content: center;
+    align-items: center;
+    margin: 25px 0;
+    gap: 10px;
 }
 
-.vibe-btn {
-    padding: 0.7rem 1.4rem;
-    border: none;
+#search-input {
+    width: 300px;
+    padding: 12px 15px;
+    font-size: 16px;
+    border: 2px solid #6513c4;
+    border-radius: 10px;
     outline: none;
-    background: #e63946;
-    color: #fff;
-    font-weight: 600;
-    border-radius: 8px;
+    transition: 0.3s;
+    background: white;
+}
+
+#search-input:focus {
+    border-color: #6513c4;
+    box-shadow: 0 0 8px rgba(139, 92, 246, 0.4);
+}
+
+#search-btn {
+    padding: 12px 18px;
+    border: none;
+    background: #8b5cf6;
+    color: white;
+    font-size: 18px;
+    border-radius: 10px;
     cursor: pointer;
     transition: 0.3s;
 }
 
-.vibe-btn:hover {
-    background: #ff5a66;
+#search-btn:hover {
+    background: #7c3aed;
+    transform: scale(1.05);
 }
 
-/* 🎵 GRID DE MÚSICAS */
-.cards-grid {
-    padding: 2rem;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 1.5rem;
-}
-
-.music-section h2,
-.image-section h2 {
+/* ==========================
+   🔹 BOTÕES DE HUMOR (MOODS)
+========================== */
+#moods {
     text-align: center;
-    padding-top: 1rem;
+    padding: 20px;
 }
 
-/* 🖼️ GALERIA */
-.gallery-grid {
-    padding: 2rem;
+#moods button {
+    padding: 10px 20px;
+    margin: 8px;
+    border: none;
+    background: #8b5cf6;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#moods button:hover {
+    background: #7c3aed;
+}
+
+/* ==========================
+   🔹 CONTAINER PRINCIPAL
+========================== */
+.container {
+    padding: 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* ==========================
+   🔹 GRID DE CARDS
+========================== */
+.grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 0.8rem;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
 }
 
-/* Exemplo de imagens (quando tiver JS substitui) */
-.gallery-grid img {
+.card {
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+
+.card img {
     width: 100%;
     border-radius: 10px;
+    cursor: pointer;
+    /* indica que é clicável */
 }
 
-/* ⚫ RODAPÉ */
-.footer {
-    background: #1a1a1a;
+.card a,
+.card button {
+    display: inline-block;
+    margin-top: 10px;
+    background: #8b5cf6;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.card a:hover,
+.card button:hover {
+    background: #7c3aed;
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(139, 92, 246, 0.4);
+}
+
+/* ==========================
+   🔹 MODAL
+========================== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    width: 320px;
     text-align: center;
-    padding: 1.2rem;
-    margin-top: 2rem;
-    font-size: 0.9rem;
-    opacity: 0.8;
+    position: relative;
 }
 
-/* 📱 RESPONSIVO */
+#close-modal,
+#close-img-modal {
+    position: absolute;
+    top: 8px;
+    right: 15px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+#modal-cover,
+#modal-img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+/* ==========================
+   CELULAR
+========================== */
 @media (max-width: 600px) {
-    .header h1 {
-        font-size: 2rem;
+    #search-box {
+        flex-direction: column;
     }
 
-    .vibe-btn {
-        width: 100%;
-        max-width: 180px;
+    #search-input,
+    #search-btn {
+        width: 90%;
     }
 }
