@@ -50,12 +50,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     async function loadContent(mood) {
-            saveLastMood(mood);
-            const music = await getMusicByMood(mood);
-            renderMusicList(music);
-            const images = await getImages(mood);
-            renderImages(images);
-            animateCards();
+        saveLastMood(mood);
+        const music = await getMusicByMood(mood);
+        renderMusicList(music);
+        const images = await getImages(mood);
+        renderImages(images);
+        animateCards();
     }
 
     function animateCards() {
