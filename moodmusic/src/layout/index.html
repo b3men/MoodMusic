@@ -1,57 +1,74 @@
-<html>
+<!DOCTYPE html>
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MoodMusic 🎧</title>
+    <title>MoodMusic</title>
+    <link rel="stylesheet" href="css/style.css">
 
-    <!-- CSS Principal -->
-    <link rel="stylesheet" href="styles.css">
+    <!-- Anime.js (CDN) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
 </head>
 
 <body>
 
-    <!-- 🔶 Cabeçalho -->
-    <header class="header">
-        <h1>MoodMusic 🎧</h1>
-        <p>Escolha sua vibe e descubra músicas e imagens do seu mood!</p>
+    <header>
+        <h1>MoodMix 🎧</h1>
+        <p>Escolha seu humor ou busque artistas e músicas!</p>
     </header>
 
-    <!-- 🔵 Botões de Humor -->
-    <section class="vibes-container">
-        <h2>Como está seu humor hoje?</h2>
-        <div class="vibes-buttons">
-            <button class="vibe-btn" data-mood="happy">😄 Animado</button>
-            <button class="vibe-btn" data-mood="sad">😢 Triste</button>
-            <button class="vibe-btn" data-mood="chill">🧘 Relax</button>
-            <button class="vibe-btn" data-mood="party">🎉 Festa</button>
-            <button class="vibe-btn" data-mood="focus">🎧 Foco</button>
-        </div>
+    <!-- 🔍 BARRA DE BUSCA -->
+    <section id="search-box">
+        <input type="text" id="search-input" placeholder="Buscar artista ou música...">
+        <button id="search-btn">🔍</button>
     </section>
 
-    <!-- 🎵 Cards de Músicas -->
-    <section class="music-section">
-        <h2>🎵 Playlist do Mood</h2>
-        <div id="music-cards" class="cards-grid">
-            <!-- Cards serão renderizados via JS -->
-        </div>
+    <!-- 🎭 BOTÕES DE HUMOR -->
+    <section id="moods">
+        <button data-mood="happy">Feliz 😊</button>
+        <button data-mood="relaxed">Relaxado 😌</button>
+        <button data-mood="focus">Focado 🎯</button>
+        <button data-mood="energy">Energético ⚡</button>
     </section>
 
-    <!-- 🖼️ Galeria de Imagens -->
-    <section class="image-section">
-        <h2>🖼️ Artes e Imagens</h2>
-        <div id="gallery" class="gallery-grid">
-            <!-- Imagens serão renderizadas via JS -->
-        </div>
-    </section>
+    <main class="container">
+        <section>
+            <h2>Músicas</h2>
+            <div id="music-container" class="grid"></div>
+        </section>
 
-    <!-- ⚫ Rodapé -->
-    <footer class="footer">
-        <p>💜 Desenvolvido pelo grupo MoodMusic</p>
+        <section>
+            <h2>Imagens</h2>
+            <div id="img-container" class="grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>MoodMix — Projeto Front-End</p>
     </footer>
 
-    <!-- Scripts (não mexe ainda) -->
-    <script src="app.js"></script>
+    <!-- 🎵 MODAL DO PLAYER -->
+    <div id="music-modal" class="modal hidden">
+        <div class="modal-content">
+            <span id="close-modal">×</span>
+            <img id="modal-cover" src="" alt="Capa do álbum">
+            <h2 id="modal-title"></h2>
+            <p id="modal-artist"></p>
+            <audio id="modal-audio" controls></audio>
+        </div>
+    </div>
+
+    <!-- 🖼 MODAL DE IMAGEM -->
+    <div id="img-modal" class="modal hidden">
+        <div class="modal-content">
+            <span id="close-img-modal">×</span>
+            <img id="modal-img" src="" alt="Imagem ampliada">
+        </div>
+    </div>
+
+    <!-- SCRIPT PRINCIPAL -->
+    <script type="module" src="js/main.js"></script>
 </body>
 
 </html>
