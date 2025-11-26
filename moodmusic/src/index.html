@@ -7,7 +7,6 @@
     <title>MoodMusic</title>
     <link rel="stylesheet" href="layout/style.css">
 
-    <!-- Anime.js (CDN) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
 </head>
 
@@ -18,13 +17,11 @@
         <p>Escolha seu humor ou busque artistas e músicas!</p>
     </header>
 
-    <!-- 🔍 BARRA DE BUSCA -->
     <section id="search-box">
         <input type="text" id="search-input" placeholder="Buscar artista ou música...">
         <button id="search-btn">🔍</button>
     </section>
 
-    <!-- 🎭 BOTÕES DE HUMOR -->
     <section id="moods">
         <button data-mood="happy">Feliz 😊</button>
         <button data-mood="relaxed">Relaxado 😌</button>
@@ -45,10 +42,9 @@
     </main>
 
     <footer>
-        <p>MoodMix — Projeto Front-End</p>
+        <p>MoodMusic — Projeto Front-End</p>
     </footer>
 
-    <!-- 🎵 MODAL DO PLAYER -->
     <div id="music-modal" class="modal hidden">
         <div class="modal-content">
             <span id="close-modal">×</span>
@@ -59,7 +55,6 @@
         </div>
     </div>
 
-    <!-- 🖼 MODAL DE IMAGEM -->
     <div id="img-modal" class="modal hidden">
         <div class="modal-content">
             <span id="close-img-modal">×</span>
@@ -67,7 +62,6 @@
         </div>
     </div>
 
-    <!-- SCRIPT PRINCIPAL -->
     <script type="module" src="music/main.js"></script>
 </body>
 
